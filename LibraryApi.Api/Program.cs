@@ -17,11 +17,14 @@ builder.Services.AddInfrastructure();
 
 var app = builder.Build();
 
-// Inicializa o banco de dados com dados de exemplo
-using (var scope = app.Services.CreateScope())
+
+if (!app.Environment.IsEnvironment("Testing"))
 {
-    var context = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
-    DatabaseSeeder.Seed(context);
+    using (var scope = app.Services.CreateScope())
+    {
+        var context = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+        DatabaseSeeder.Seed(context);
+    }
 }
 
 app.UseSwagger();
